@@ -1,0 +1,55 @@
+openapi: 3.0.0
+info:
+  title: LocalRider Driver Backend API
+  version: 0.1.0
+servers:
+  - url: http://localhost:4000/api
+paths:
+  /riders/send-otp:
+    post:
+      summary: Send OTP to driver
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                phoneNumber:
+                  type: string
+      responses:
+        '200':
+          description: OTP sent (devOtp may be included in debug)
+  /riders/verify-otp:
+    post:
+      summary: Verify driver OTP
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                phoneNumber:
+                  type: string
+                otp:
+                  type: string
+      responses:
+        '200':
+          description: Verified, returns access & refresh tokens
+  /auth/refresh:
+    post:
+      summary: Refresh access token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                refresh:
+                  type: string
+      responses:
+        '200':
+          description: access and refresh tokens
+components: {}
